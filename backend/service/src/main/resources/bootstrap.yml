@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: smart-farm-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_HOST:127.0.0.1}:8848
+        namespace: ${NACOS_NS:public}
+        fail-fast: false
+      config:
+        server-addr: ${NACOS_HOST:127.0.0.1}:8848
+        namespace: ${NACOS_NS:public}
+        file-extension: yml
+        import-check:
+          enabled: false
+  config:
+    import:
+      - optional:nacos:smart-farm-common.yml
+      - optional:nacos:smart-farm-service.yml

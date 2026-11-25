@@ -1,0 +1,54 @@
+server:
+  port: 9090
+
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false   # 不用默认按服务名映射，使用下面手工路由
+      # CORS 全局配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        # —— 鉴权服务：通过 Nacos 服务发现进行负载均衡路由
+        - id: auth-route
+          uri: lb://smart-farm-auth
+          predicates:
+            - Path=/api/auth/**,/api/user/**,/api/role/**,/api/menu/**
+          filters:
+            - StripPrefix=1
+        # —— 业务服务：/api/file/** （静态资源）以及其余所有
+        - id: service-file-route
+          uri: lb://smart-farm-service
+          predicates:
+            - Path=/api/file/**
+          filters:
+            - StripPrefix=1
+        - id: service-route
+          uri: lb://smart-farm-service
+          predicates:
+            - Path=/api/**
+          filters:
+            - StripPrefix=1
+
+farm:
+  jwt:
+    secret: smart-farm-jwt-secret-key-please-change-in-production-2026
+    expire: 86400000
+  # 网关白名单：登录/注册/静态资源 不校验 JWT
+  gateway:
+    anon-paths:
+      - /api/auth/login
+      - /api/auth/register
+      - /api/auth/captcha
+      - /api/file/**
+      - /actuator/**

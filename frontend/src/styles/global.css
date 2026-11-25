@@ -1,0 +1,71 @@
+/* 全局样式 - 商业化专业风（农绿+科技蓝），禁用紫橙 */
+:root {
+  --primary: #1F6F4A;          /* 主色：农业绿 */
+  --primary-light: #E8F5EE;
+  --secondary: #2C7BE5;        /* 辅色：科技蓝 */
+  --warn: #E6A23C;             /* 黄色（非橙） */
+  --danger: #D9534F;
+  --text: #2C3A47;
+  --text-secondary: #6B7785;
+  --bg: #F4F6F9;
+  --border: #E5E9EF;
+}
+
+html, body, #app { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* 全局：避免 Element Plus 容器出现双重滚动条 */
+.el-container, .el-main { overflow: hidden !important; }
+.el-main { padding: 16px !important; box-sizing: border-box; height: calc(100vh - 56px); overflow-y: auto !important; }
+.el-aside { overflow: hidden !important; }
+/* 去掉浏览器默认滚动条样式但保留功能 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #c1c8d1; border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 覆盖 Element Plus 主题色 */
+.el-button--primary {
+  --el-button-bg-color: var(--primary);
+  --el-button-border-color: var(--primary);
+  --el-button-hover-bg-color: #2A8859;
+  --el-button-hover-border-color: #2A8859;
+  --el-button-active-bg-color: #185A3B;
+  --el-button-active-border-color: #185A3B;
+}
+.el-link.el-link--primary { --el-link-text-color: var(--primary); }
+.el-tag--primary { --el-tag-bg-color: var(--primary-light); --el-tag-border-color: var(--primary); --el-tag-text-color: var(--primary); }
+.el-menu { --el-menu-active-color: var(--primary); }
+
+/* 表格头部 */
+.el-table th.el-table__cell {
+  background: #F7F9FC !important;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 列表通用 */
+.page-card { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.search-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: center; }
+.search-bar .el-select { width: 200px; }   /* 搜索下拉框宽度统一 */
+.search-bar .el-input { width: 220px; }
+.search-bar .el-date-editor { width: 240px; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.pagination-wrap { margin-top: 16px; display: flex; justify-content: flex-end; }
+
+/* 单屏首页 */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 90px 1fr 1fr;
+  gap: 12px;
+  height: calc(100vh - 80px);
+}
+.dashboard-grid .stat-card { background: #fff; padding: 14px; border-radius: 8px; }
+.dashboard-grid .chart-card { background: #fff; padding: 12px; border-radius: 8px; min-height: 0; display: flex; flex-direction: column; }
+.dashboard-grid .chart-card .title { font-weight: 600; margin-bottom: 8px; color: var(--text); }
+.dashboard-grid .chart-card .chart { flex: 1; min-height: 0; }

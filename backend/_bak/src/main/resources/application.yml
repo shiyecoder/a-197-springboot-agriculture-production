@@ -1,0 +1,51 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: smart-farm-backend
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smart_farm?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  cloud:
+    nacos:
+      discovery:
+        enabled: false   # 单体启动；如部署 Nacos 可改为 true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/**/*.xml
+
+# 自定义配置
+farm:
+  jwt:
+    secret: smart-farm-jwt-secret-key-please-change-in-production-2026
+    expire: 86400000   # 24h
+  upload:
+    base-dir: ${user.dir}/uploads
+    url-prefix: /api/file
+  # 环境异常默认阈值（作物未配置时使用）
+  alert:
+    temperature: { min: 10, max: 35 }
+    humidity: { min: 30, max: 90 }
+    light: { min: 5000, max: 60000 }
+    co2: { min: 350, max: 1500 }

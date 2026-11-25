@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F3D2E"/>
+      <stop offset="0.55" stop-color="#155D45"/>
+      <stop offset="1" stop-color="#0B2A22"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5D4632"/>
+      <stop offset="1" stop-color="#3A2B1E"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FE3C4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2C7BE5" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9CFFD8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9CFFD8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#2C7BE5" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="720" height="900" fill="url(#sky)"/>
+  <rect width="720" height="900" fill="url(#grid)"/>
+
+  <!-- 远山 -->
+  <path d="M0 520 L120 460 L240 500 L380 440 L520 490 L640 450 L720 480 L720 600 L0 600 Z" fill="#0A2A1F" opacity="0.7"/>
+  <path d="M0 560 L150 520 L300 555 L460 510 L620 545 L720 525 L720 620 L0 620 Z" fill="#0E3326" opacity="0.85"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="600" width="720" height="300" fill="url(#ground)"/>
+
+  <!-- 田垄 -->
+  <g opacity="0.45" stroke="#2A1B10" stroke-width="2" fill="none">
+    <path d="M-40 660 Q360 640 760 680"/>
+    <path d="M-40 720 Q360 700 760 740"/>
+    <path d="M-40 790 Q360 770 760 810"/>
+    <path d="M-40 860 Q360 840 760 880"/>
+  </g>
+
+  <!-- 中央温室（连栋玻璃温室） -->
+  <g transform="translate(170 360)">
+    <!-- 主体后墙 -->
+    <rect x="0" y="80" width="380" height="220" fill="#1A4A38" stroke="#2BAA7A" stroke-width="1.5"/>
+    <!-- 双坡屋顶 -->
+    <polygon points="0,80 95,0 190,80" fill="url(#glass)" stroke="#2BAA7A" stroke-width="1.5"/>
+    <polygon points="190,80 285,0 380,80" fill="url(#glass)" stroke="#2BAA7A" stroke-width="1.5"/>
+    <!-- 屋脊高光 -->
+    <line x1="95" y1="0" x2="95" y2="80" stroke="#7FE3C4" stroke-width="1" opacity="0.5"/>
+    <line x1="285" y1="0" x2="285" y2="80" stroke="#7FE3C4" stroke-width="1" opacity="0.5"/>
+    <!-- 玻璃格子 -->
+    <g stroke="#7FE3C4" stroke-width="0.8" opacity="0.55" fill="none">
+      <line x1="0" y1="120" x2="380" y2="120"/>
+      <line x1="0" y1="170" x2="380" y2="170"/>
+      <line x1="0" y1="220" x2="380" y2="220"/>
+      <line x1="0" y1="270" x2="380" y2="270"/>
+      <line x1="60" y1="80" x2="60" y2="300"/>
+      <line x1="125" y1="80" x2="125" y2="300"/>
+      <line x1="190" y1="80" x2="190" y2="300"/>
+      <line x1="255" y1="80" x2="255" y2="300"/>
+      <line x1="320" y1="80" x2="320" y2="300"/>
+    </g>
+    <!-- 内部植物剪影 -->
+    <g fill="#2BAA7A" opacity="0.85">
+      <ellipse cx="35" cy="280" rx="22" ry="14"/>
+      <ellipse cx="95" cy="280" rx="22" ry="14"/>
+      <ellipse cx="155" cy="280" rx="22" ry="14"/>
+      <ellipse cx="225" cy="280" rx="22" ry="14"/>
+      <ellipse cx="285" cy="280" rx="22" ry="14"/>
+      <ellipse cx="345" cy="280" rx="22" ry="14"/>
+    </g>
+    <!-- 内部光晕 -->
+    <ellipse cx="190" cy="240" rx="180" ry="60" fill="url(#glow)"/>
+    <!-- 门 -->
+    <rect x="170" y="230" width="40" height="70" fill="#0E3326" stroke="#2BAA7A"/>
+  </g>
+
+  <!-- 左侧小温室 -->
+  <g transform="translate(20 460) scale(0.7)">
+    <rect x="0" y="80" width="200" height="160" fill="#1A4A38" stroke="#2BAA7A" stroke-width="1.5"/>
+    <polygon points="0,80 100,10 200,80" fill="url(#glass)" stroke="#2BAA7A" stroke-width="1.5"/>
+    <g stroke="#7FE3C4" stroke-width="0.8" opacity="0.55" fill="none">
+      <line x1="0" y1="130" x2="200" y2="130"/>
+      <line x1="0" y1="180" x2="200" y2="180"/>
+      <line x1="60" y1="80" x2="60" y2="240"/>
+      <line x1="130" y1="80" x2="130" y2="240"/>
+    </g>
+  </g>
+
+  <!-- 右侧小温室 -->
+  <g transform="translate(560 460) scale(0.7)">
+    <rect x="0" y="80" width="200" height="160" fill="#1A4A38" stroke="#2BAA7A" stroke-width="1.5"/>
+    <polygon points="0,80 100,10 200,80" fill="url(#glass)" stroke="#2BAA7A" stroke-width="1.5"/>
+    <g stroke="#7FE3C4" stroke-width="0.8" opacity="0.55" fill="none">
+      <line x1="0" y1="130" x2="200" y2="130"/>
+      <line x1="0" y1="180" x2="200" y2="180"/>
+      <line x1="70" y1="80" x2="70" y2="240"/>
+      <line x1="140" y1="80" x2="140" y2="240"/>
+    </g>
+  </g>
+
+  <!-- 物联网传感器塔 -->
+  <g transform="translate(95 240)">
+    <line x1="0" y1="0" x2="0" y2="220" stroke="#9DB7C6" stroke-width="3"/>
+    <circle cx="0" cy="0" r="6" fill="#2C7BE5"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#2C7BE5" stroke-opacity="0.5"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#2C7BE5" stroke-opacity="0.25"/>
+    <!-- 太阳能板 -->
+    <rect x="-22" y="14" width="44" height="22" fill="#2C7BE5" stroke="#9DB7C6"/>
+    <line x1="-22" y1="25" x2="22" y2="25" stroke="#9DB7C6"/>
+    <line x1="-7" y1="14" x2="-7" y2="36" stroke="#9DB7C6"/>
+    <line x1="7" y1="14" x2="7" y2="36" stroke="#9DB7C6"/>
+  </g>
+
+  <!-- 数据可视化卡片 -->
+  <g transform="translate(420 130)">
+    <rect width="220" height="130" rx="10" fill="#0E3326" stroke="#2BAA7A" stroke-width="1.2" opacity="0.95"/>
+    <text x="14" y="26" fill="#9CFFD8" font-family="Segoe UI, sans-serif" font-size="13">ENV · MONITOR</text>
+    <text x="14" y="58" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="26" font-weight="600">26.4°C</text>
+    <text x="120" y="58" fill="#7FE3C4" font-family="Segoe UI, sans-serif" font-size="18">68%</text>
+    <!-- 折线图 -->
+    <polyline points="14,108 38,96 60,102 84,82 108,88 132,72 156,86 184,68 206,76"
+      fill="none" stroke="#7FE3C4" stroke-width="2"/>
+    <polyline points="14,118 38,114 60,116 84,108 108,112 132,104 156,110 184,100 206,108"
+      fill="none" stroke="#2C7BE5" stroke-width="2" opacity="0.85"/>
+  </g>
+
+  <!-- 数据连接线 -->
+  <g stroke="#2C7BE5" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.55" fill="none">
+    <path d="M95 240 Q260 180 420 195"/>
+    <path d="M360 360 Q400 280 530 260"/>
+  </g>
+
+  <!-- 飞鸟 -->
+  <g fill="none" stroke="#9CFFD8" stroke-width="1.6" opacity="0.7">
+    <path d="M520 90 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M580 130 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+
+  <!-- 底部光带 -->
+  <rect x="0" y="600" width="720" height="6" fill="#2BAA7A" opacity="0.45"/>
+</svg>
